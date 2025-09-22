@@ -1,0 +1,207 @@
+/* ===================== Global ===================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  background-color: #1a1a1a; /* fallback background */
+}
+
+/* ===================== Background Video ===================== */
+#bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6) contrast(1.2); /* darker video for text readability */
+}
+
+/* Overlay for better readability */
+body::before {
+  content: '';
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background-color: rgba(0,0,0,0.3); /* subtle dark overlay */
+  z-index: 0;
+}
+
+/* ===================== Header & Navigation ===================== */
+header {
+  position: relative;
+  padding: 20px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  z-index: 1;
+}
+
+header h1 {
+  color: #FFD700; /* golden title */
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px rgba(0,0,0,0.7), 0 0 20px rgba(0,0,0,0.5);
+  margin-bottom: 10px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav ul li {
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  background: rgba(0,0,0,0.3);
+}
+
+nav ul li a:hover {
+  color: #000;
+  background: #FFD700;
+  transform: scale(1.1);
+  text-shadow: 0 0 10px #fff, 0 0 20px #FFD700;
+}
+
+/* ===================== Hamburger Menu ===================== */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 15px;
+}
+
+@media screen and (max-width: 768px){
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: rgba(0,0,0,0.9);
+    position: absolute;
+    top: 60px;
+    width: 100%;
+    left: 0;
+    border-radius: 0 0 10px 10px;
+  }
+  nav ul.active { display: flex; }
+  .hamburger { display: block; color: #FFD700; }
+}
+
+/* ===================== Section ===================== */
+section {
+  padding: 120px 20px 50px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+section h2 {
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(0,0,0,0.7), 0 0 20px rgba(0,0,0,0.5);
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+/* Categories List */
+ul.categories {
+  list-style: none;
+  padding: 0;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+ul.categories li {
+  margin: 20px 0;
+  transition: all 0.3s ease;
+  display: inline-block;
+  padding: 15px 25px;
+  background: rgba(0,0,0,0.3); /* semi-transparent background */
+  border-radius: 15px;
+  cursor: pointer;
+  color: #fff;
+}
+
+ul.categories li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+ul.categories li:hover {
+  background: rgba(255, 215, 0, 0.3); /* gold hover */
+  transform: scale(1.08) rotate(-1deg);
+  color: #000;
+  text-shadow: 0 0 10px #fff, 0 0 20px #FFD700;
+}
+
+/* ===================== Footer ===================== */
+footer {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+  color: #FFD700;
+  font-weight: bold;
+  text-shadow: 0 0 5px #000;
+}
+#nav-links {
+  position: relative;
+  z-index: 2; /* Make sure links are above video */
+}
+/* Fade-in effect for sections */
+/* Fade-in effect for sections */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+section.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* ===================== Soft Skill Background ===================== */
+.bg-image {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background-size: cover;
+  background-position: center;
+  z-index:-1;
+  filter: brightness(0.6);
+}
+@media screen and (max-width: 768px){
+  #nav-links {
+    display: none;
+    flex-direction: column;
+    background: rgba(49,56,81,0.9);
+    position: absolute;
+    top: 60px;
+    width: 100%;
+    left: 0;
+    z-index: 2; /* Ensure clickable */
+  }
+  #nav-links.active {
+    display: flex;
+  }
+}
